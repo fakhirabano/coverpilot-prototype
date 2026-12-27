@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CoverPilot prototype</title>
-<meta name="" content="A clickable prototype of CoverPilot, an insurance app for comparing coverage, reporting and tracking claims, asking questions about a policy and handling disputes, with a broker portal for consented leads and renewals and an insurer dashboard for AI claim triage with human decisions. Visitors step through illustrated phone screens with Next and Back, open the broker and insurer web views, or see every screen at once. Polished app mock-up in teal and white with drawn cars, homes and claim photos, using sample data. Also called a clickable demo, UI mock-up or product walkthrough.">
+<meta name="description" content="A clickable prototype of CoverPilot, an insurance app for comparing coverage, reporting and tracking claims, asking questions about a policy and handling disputes, with a broker portal for consented leads and renewals and an insurer dashboard for AI claim triage with human decisions. Visitors step through illustrated phone screens with Next and Back, open the broker and insurer web views, or see every screen at once. Polished app mock-up in teal and white with drawn cars, homes and claim photos, using sample data. Also called a clickable demo, UI mock-up or product walkthrough.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -127,6 +127,7 @@ pre.letter{white-space:pre-wrap;font:inherit;font-size:14.5px;margin:6px 0}
 
 <script>
 {
+const st = {view:'cust', screen:'home', consent:false, filled:false, sort:'fit', photos:0, lang:'en', desc:'', submitted:false, q:0, letter:false, filter:'all', sel:'CP-1044', dec:{}, lead:'L1', leadDone:{}, f:{}, voice:false, editSum:false, btab:'work', itab:'work', cat:'auto'};
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sample = {pc:'M5V 2T6', veh:'2021 Honda Civic', hist:'12 years, no claims'};
