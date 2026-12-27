@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoverPilot prototype</title>
+<meta name="" content="A clickable prototype of CoverPilot, an insurance app for comparing coverage, reporting and tracking claims, asking questions about a policy and handling disputes, with a broker portal for consented leads and renewals and an insurer dashboard for AI claim triage with human decisions. Visitors step through illustrated phone screens with Next and Back, open the broker and insurer web views, or see every screen at once. Polished app mock-up in teal and white with drawn cars, homes and claim photos, using sample data. Also called a clickable demo, UI mock-up or product walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1416);--band:light-dark(#0e6f6e,#0a3d3f);--ink:light-dark(#13222b,#e8f1f2);--soft:light-dark(#5b6b74,#9fb3b8);--card:light-dark(#ffffff,#132226);--tint:light-dark(#eaf6f5,#17302f);--line:light-dark(#dde7ea,#26393d);--teal:light-dark(#0e7c7b,#3cc4bf);--coral:light-dark(#e8553a,#ff8a70);--sun:light-dark(#ffb547,#ffc56b);--okc:light-dark(#e3f6ea,#173a26);--warnc:light-dark(#fff3d6,#3f3415);--badc:light-dark(#fde5df,#45221b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:8px 14px;font-weight:600;cursor:pointer}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+button[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+small,.mut{color:var(--soft);font-size:13.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:20px max(4vw,16px) 22px}
+.hd{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+header h1{font-size:clamp(32px,4.6vw,46px);line-height:1.05;font-weight:800}
+header p{opacity:.85;font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.12);padding:5px;border-radius:14px}
+.tabs button{background:transparent;border:0;color:#fff}
+.tabs button[aria-pressed=true]{background:#fff;color:#0e4f4f}
+</style>
+<header><div class="hd">
+  <div class="brand"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3l17 6v12c0 11-7 19-17 22C13 40 6 32 6 21V9z" fill="#fff"/><path d="M15 23l6 6 11-12" fill="none" stroke="#0e7c7b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><h1>CoverPilot prototype</h1><p>Clickable demo · sample data only, not a live product</p></div></div>
+  <div class="tabs" role="group" aria-label="View">
+    <button id="v-cust" aria-pressed="true">Customer app</button>
+    <button id="v-brk" aria-pressed="false">Broker portal</button>
+    <button id="v-ins" aria-pressed="false">Insurer dashboard</button>
+    <button id="v-all" aria-pressed="false">All screens</button>
+  </div>
+</div></header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:36px;padding:32px max(4vw,16px) 48px;max-width:1240px;margin:auto;align-items:start}
+.wideview{grid-template-columns:minmax(0,1fr)}.wideview .guide{order:-1;position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);align-items:end}@media(max-width:820px){.wideview .guide{grid-template-columns:minmax(0,1fr)}}
+.ph{width:100%;max-width:360px;height:720px;border:11px solid #0f1a1d;border-radius:46px;background:var(--card);box-shadow:0 30px 60px -25px rgba(10,40,45,.45);position:relative;overflow:hidden;margin:auto}
+.ph::before{content:"";position:absolute;top:8px;left:50%;translate:-50% 0;width:96px;height:24px;border-radius:14px;background:#0f1a1d;z-index:3}
+.scr{height:100%;overflow:auto;padding:40px 16px 0;display:flex;flex-direction:column;gap:12px}
+.sb{position:absolute;top:10px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;z-index:2}
+.scr h3{font-size:22px;font-weight:800;line-height:1.15}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 2px 10px -4px rgba(10,40,45,.12)}
+.tint{background:var(--tint);border-color:transparent}
+.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{min-height:38px;padding:4px 12px;font-size:14px;border-radius:999px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabbar{position:sticky;bottom:0;margin:auto -16px 0;padding:8px 10px 14px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tabbar button{border:0;background:transparent;font-size:12.5px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--soft)}
+.tabbar button[aria-current=page]{color:var(--teal)}
+.tabbar svg{width:22px;height:22px}
+label.f{display:block;font-size:13px;color:var(--soft);font-weight:600}
+label.f input,textarea{display:block;width:100%;margin-top:3px;font-size:16px;padding:10px 12px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px}
+.chk{display:flex;gap:10px;align-items:flex-start}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin-top:1px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--tint);color:var(--teal)}
+.b-warn{background:var(--warnc);color:light-dark(#8a5a00,#ffd36b)}.b-bad{background:var(--badc);color:var(--coral)}.b-ok{background:var(--okc);color:light-dark(#1d7a44,#6fe0a0)}
+.offer{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:5px}.meter i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 14px 34px}
+.tl li::before{content:"";position:absolute;left:8px;top:22px;bottom:-2px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl i{position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.tl li.done i{background:var(--teal);border-color:var(--teal)}
+.tl li.now i{border-color:var(--teal);box-shadow:0 0 0 4px var(--tint)}
+.bub{padding:10px 12px;border-radius:16px 16px 16px 4px;background:var(--tint)}
+.bub.me{border-radius:16px 16px 4px 16px;background:var(--teal);color:#fff;margin-left:40px}
+.guide{display:flex;flex-direction:column;gap:16px;position:sticky;top:16px}
+.cap{padding:20px;border-radius:20px;background:var(--tint)}
+.cap h2{font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:800;margin:4px 0 8px}
+.solves{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.steps button{font-size:14px;min-height:40px}
+.steps button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pn{display:flex;gap:10px}.pn button{flex:1}
+svg.il{display:block;width:100%;height:auto;border-radius:14px}
+@media(max-width:820px){.stage,.wideview{grid-template-columns:minmax(0,1fr);padding-top:20px}.guide{order:-1;position:static}.steps,.guide .tip{display:none}.ph{height:680px}}
+</style>
+<main id="app" class="stage"></main>
+
+<style>
+.win{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px rgba(10,40,45,.4);overflow:hidden}
+.wbar{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.wbar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.wbar{flex-wrap:wrap}@media(max-width:600px){.wbar .url{display:none}}
+.wbody{padding:16px;display:flex;flex-direction:column;gap:14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kp .card b{font-size:30px;font-weight:800;display:block;line-height:1.1}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;width:100%;padding:10px;border-radius:14px}
+.item[aria-pressed=true]{border-color:var(--teal);background:var(--tint)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600;font-size:13px}
+tbody tr{cursor:pointer}tbody tr.sel td{background:var(--tint)}
+.wtabs{display:flex;gap:6px;padding:10px 16px 0;flex-wrap:wrap}.wtabs button{border-radius:999px;min-height:40px}.wtabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+ul.why{margin:8px 0 0;padding-left:20px}ul.why li{margin:4px 0}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.vt{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;background:var(--tint)}.vt b{font-size:24px;font-weight:800;line-height:1.15}.vt .badge{align-self:flex-start;margin-top:4px}
+.hbar{display:grid;grid-template-columns:80px minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}
+.hbar span{height:12px;border-radius:8px;background:var(--teal)}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;padding:28px max(4vw,16px) 48px;max-width:1240px;margin:auto}
+.all h2{font-size:19px;font-weight:800;margin-bottom:8px}
+.all .ph{height:680px}
+.all .span{grid-column:1/-1}
+.modal{position:fixed;inset:0;background:rgba(8,20,24,.5);display:grid;place-items:center;padding:16px;z-index:9}
+.modal .card{max-width:420px;width:100%;padding:20px}
+pre.letter{white-space:pre-wrap;font:inherit;font-size:14.5px;margin:6px 0}
+</style>
+<div id="modal"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sample = {pc:'M5V 2T6', veh:'2021 Honda Civic', hist:'12 years, no claims'};
+const val = id => esc(st.f[id] ?? (st.filled ? sample[id] : ''));
+const sumText = () => st.f.sum ?? (st.lang==='fr'?'Pare-chocs arrière endommagé, aucun blessé.':'Rear bumper damage, no injuries.');
+
+/* ---------- illustrations (inline SVG) ---------- */
+const carG = c => `<ellipse cx="61" cy="52" rx="52" ry="4" fill="#000" opacity=".12"/><path d="M8 40Q8 32 16 31L30 30 42 18Q46 14 54 14H78Q86 14 91 20L100 30 108 32Q114 33 114 40V44Q114 46 112 46H10Q8 46 8 44Z" fill="${c}"/><path d="M8 40Q8 37 12 36H112Q114 38 114 40V44Q114 46 112 46H10Q8 46 8 44Z" fill="#000" opacity=".15"/><path d="M46 20Q48 18 54 18H64V30H36Z" fill="#d7eef3"/><path d="M68 18H78Q84 18 88 23L94 30H68Z" fill="#c4e4ec"/><rect x="104" y="34" width="8" height="4" rx="2" fill="#ffd36b"/><circle cx="32" cy="46" r="9" fill="#1a2327"/><circle cx="32" cy="46" r="4" fill="#cfd8dc"/><circle cx="92" cy="46" r="9" fill="#1a2327"/><circle cx="92" cy="46" r="4" fill="#cfd8dc"/>`;
+const car = (c='#0e7c7b', w=120) => `<svg viewBox="0 0 120 60" width="${w}" aria-hidden="true">${carG(c)}</svg>`;
+const hero = () => `<svg class="il" viewBox="0 0 320 150" role="img" aria-label="Illustration of a home and a car protected by a shield"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8e4"/><stop offset="1" stop-color="#eaf7f5"/></linearGradient></defs><rect width="320" height="150" fill="url(#sky)"/><circle cx="268" cy="34" r="16" fill="#ffc56b"/><path d="M0 118Q80 92 160 112T320 104V150H0Z" fill="#9fd6c9"/><path d="M0 130Q100 112 200 126T320 122V150H0Z" fill="#6fbfae"/><g transform="translate(30 58)"><path d="M0 34L40 4 80 34Z" fill="#e8553a"/><path d="M40 4L80 34H64Z" fill="#000" opacity=".12"/><rect x="8" y="32" width="64" height="44" fill="#fff"/><rect x="52" y="32" width="20" height="44" fill="#000" opacity=".06"/><rect x="18" y="44" width="16" height="14" rx="2" fill="#8ccfe0"/><rect x="44" y="50" width="14" height="26" rx="2" fill="#0e7c7b"/></g><g transform="translate(176 70) scale(1.05)">${carG('#13405a')}</g><g transform="translate(140 14)"><path d="M20 0l18 6v12c0 12-8 20-18 24C10 38 2 30 2 18V6z" fill="#0e7c7b"/><path d="M12 20l6 6 10-11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+const doc = () => `<svg viewBox="0 0 64 72" width="54" aria-hidden="true"><path d="M8 4h34l14 14v48a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#fff" stroke="#0e7c7b" stroke-width="2.5"/><path d="M42 4v14h14" fill="#d7eeec" stroke="#0e7c7b" stroke-width="2.5"/><rect x="12" y="28" width="32" height="4" rx="2" fill="#9fd6c9"/><rect x="12" y="37" width="38" height="4" rx="2" fill="#cde7e4"/><rect x="12" y="46" width="26" height="4" rx="2" fill="#cde7e4"/><rect x="30" y="56" width="26" height="12" rx="3" fill="#e8553a"/><text x="43" y="65" font-size="8" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">PDF</text></svg>`;
+const dmg = (k=1) => `<svg viewBox="0 0 140 100" class="il" role="img" aria-label="Sample photo of rear bumper damage"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa9b0"/><stop offset="1" stop-color="#5d6b72"/></linearGradient></defs><rect width="140" height="100" fill="url(#g${k})"/><rect y="78" width="140" height="22" fill="#3e494e"/><g transform="translate(${k===1?18:4} ${k===1?14:6}) scale(${k===1?1:1.18})"><rect x="6" y="18" width="92" height="46" rx="12" fill="#c63b2b"/><path d="M20 18Q26 2 52 2T84 18Z" fill="#a83223"/><path d="M26 16Q30 6 52 6T78 16Z" fill="#cfe6ee"/><rect x="2" y="50" width="100" height="16" rx="6" fill="#2d3438"/><rect x="10" y="28" width="16" height="9" rx="3" fill="#ffd36b"/><rect x="78" y="28" width="16" height="9" rx="3" fill="#ffd36b"/><rect x="40" y="40" width="24" height="7" rx="1.5" fill="#f2f2f2"/><path d="M64 52l6 4-4 3 7 3" fill="none" stroke="#f4f4f4" stroke-width="2.2" stroke-linecap="round"/><path d="M60 50q8 6 18 2" fill="none" stroke="#111" stroke-width="2" opacity=".5"/></g></svg>`;
+const shop = () => `<svg viewBox="0 0 120 70" width="96" aria-hidden="true"><rect x="8" y="22" width="104" height="44" rx="4" fill="#fff" stroke="#0e7c7b" stroke-width="2.5"/><rect x="8" y="12" width="104" height="14" rx="4" fill="#0e7c7b"/><text x="60" y="22.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">MAIN ST AUTO</text><rect x="20" y="34" width="50" height="32" fill="#d7eeec"/><path d="M20 40h50M20 46h50M20 52h50M20 58h50" stroke="#9fd6c9" stroke-width="2"/><rect x="80" y="36" width="22" height="16" rx="2" fill="#8ccfe0"/></svg>`;
+const av = (t, c) => `<span style="width:40px;height:40px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none">${t}</span>`;
+const logo = (t, c) => `<span style="width:44px;height:44px;border-radius:12px;background:${c};color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px">${t}</span>`;
+const ic = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  quote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  track:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  ask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>'
+};
+
+/* ---------- data (sample) ---------- */
+const screens = [
+  {id:'home', name:'Home', title:'Every policy and claim in one place', what:'Sam sees the upcoming renewal and the open claim as soon as the app opens, with one tap to act on each.', solves:['Missed renewals','Scattered documents','Unknown claim status']},
+  {id:'quote', name:'Get quotes', title:'Tell us once', what:'Sam uploads the current policy and AI fills the form. Nothing goes to insurers or brokers until Sam gives consent.', solves:['Repeated forms','Manual data entry','Unconsented leads']},
+  {id:'offers', name:'Compare offers', title:'Compare like for like', what:'Sam picks auto, home, tenant or a home + auto bundle (life and health are out of scope at launch). Offers are ranked by coverage fit first, then price, and gaps are called out in plain words.', solves:['Hard-to-compare offers','Hidden coverage gaps']},
+  {id:'claim', name:'Report claim', title:'File a claim in minutes', what:'Sam adds photos and describes what happened by voice or text, in English or French. AI checks photo quality and drafts a summary Sam can edit.', solves:['Repeated claim forms','Language barriers','Slow simple claims']},
+  {id:'track', name:'Claim tracker', title:'Always know where the claim is', what:'A live timeline shows each step and the next action, so there is no need to call.', solves:['Unknown claim status','Call overload']},
+  {id:'ask', name:'Coverage assistant', title:'Ask your policy', what:'Answers in plain language, each citing the policy page. When unsure, the assistant hands over to a licensed broker.', solves:['Confusing policy wording']},
+  {id:'dispute', name:'Dispute helper', title:'Clear options if Sam disagrees', what:'Step-by-step escalation to the insurer’s complaint office and the free ombudservices, with a letter drafted for Sam.', solves:['Denials and disputes']},
+];
+const wide = {
+  broker:{name:'Broker portal', title:'Consented leads, ready to advise', what:'Brokers get scored leads with the reasons and coverage gaps already found, see which clients are at risk at renewal, and check client claims without calling insurers. The broker gives the advice; AI prepares the file. The Value report tab shows why it pays: leads, policies, commission and time saved against the fee.', solves:['Poor leads','Churn','Call overload','Manual data entry']},
+  insurer:{name:'Insurer dashboard', title:'AI triage, human decisions', what:'Claims arrive sorted: simple ones are fast-tracked and risky ones flagged with reasons. Tap a claim to see why; a person makes the decision. The Value report tab shows what CoverPilot saved and earned the insurer against its fee.', solves:['Fraud','Manual data entry','Slow simple claims','Client value proven']}
+};
+const cats = [
+  {k:'auto', l:'Auto', sub:'2021 Honda Civic · same coverage as today'},
+  {k:'home', l:'Home', sub:'Detached house · $650K rebuild cost'},
+  {k:'tenant', l:'Tenant', sub:'1-bedroom apartment · $30K contents'},
+  {k:'bundle', l:'Bundle', sub:'Home + auto together · bundle discount'},
+];
+const offersBy = {
+  home: [
+    {n:'Insurer D', l:'D', c:'#1f8a5b', p:104, m:93, cov:'$650K dwelling · Sewer backup · Overland water', gap:null},
+    {n:'Insurer A', l:'A', c:'#2f6fd6', p:96, m:90, cov:'$650K dwelling · Sewer backup · $2M liability', gap:null},
+    {n:'Insurer C', l:'C', c:'#d6762f', p:88, m:78, cov:'$650K dwelling · $1M liability', gap:'No sewer backup cover'},
+  ],
+  tenant: [
+    {n:'Insurer C', l:'C', c:'#d6762f', p:27, m:88, cov:'$30K contents · $2M liability · Living expenses', gap:null},
+    {n:'Insurer B', l:'B', c:'#8a4fd6', p:24, m:81, cov:'$30K contents · $1M liability · Living expenses', gap:null},
+    {n:'Insurer A', l:'A', c:'#2f6fd6', p:21, m:72, cov:'$25K contents · $1M liability', gap:'No additional living expenses'},
+  ],
+  bundle: [
+    {n:'Insurer A', l:'A', c:'#2f6fd6', p:229, m:91, cov:'Home + auto · saves 12% vs separate', gap:null},
+    {n:'Insurer C', l:'C', c:'#d6762f', p:211, m:89, cov:'Home + auto · saves 10% vs separate', gap:null},
+    {n:'Insurer D', l:'D', c:'#1f8a5b', p:219, m:80, cov:'Home + auto · saves 8% vs separate', gap:'Auto: no income replacement'},
+  ],
+};
+const offers = [
+  {n:'Insurer A', l:'A', c:'#2f6fd6', p:148, m:92, cov:'$1M liability · Income replacement · Rental $1,500', gap:null},
+  {n:'Insurer B', l:'B', c:'#8a4fd6', p:136, m:74, cov:'$1M liability · Rental $1,000', gap:'No income replacement'},
+  {n:'Insurer C', l:'C', c:'#d6762f', p:159, m:88, cov:'$2M liability · Income replacement · Accident forgiveness', gap:null},
+];
+const qa = [
+  {q:'Am I covered for a rental car?', a:'Yes, up to $1,500 while your car is being repaired, under your loss-of-use endorsement.', src:'Your policy, page 7'},
+  {q:'What is my deductible?', a:'$500 for collision and $300 for comprehensive claims, such as theft or hail.', src:'Your policy, page 3'},
+  {q:'Will my rate go up after this claim?', a:'It may at renewal. Because this depends on fault and your history, a licensed broker can review your options.', src:'Your policy, page 12 · broker hand-off'},
+];
+const claims = [
+  {id:'CP-1042', t:'Simple', r:'Low', why:'Photos consistent; policy 4 years old; estimate in normal range', act:'Approve'},
+  {id:'CP-1043', t:'Total loss likely', r:'Low', why:'Damage to frame and 3 panels; repair estimate above vehicle value', act:'Assign adjuster'},
+  {id:'CP-1044', t:'Complex', r:'High', why:'Photo reused from an earlier claim; policy started 9 days ago', act:'Send to investigator'},
+  {id:'CP-1045', t:'Simple', r:'Low', why:'Glass-only damage; photo details match the reported date', act:'Approve'},
+  {id:'CP-1046', t:'Complex', r:'Medium', why:'Two claims in 30 days at the same address', act:'Request documents'},
+];
+const bvals = [
+  {k:'Consented leads received', n:'4,000', d:'exclusive to you, each with consent', m:true},
+  {k:'Policies bound', n:'800', d:'20% of leads · ≈ $1.2M premium placed', m:true},
+  {k:'New commission earned', n:'≈ $144K', d:'at 12% (auto pays 10–12.5%, home more)', m:false},
+  {k:'Hours saved on file prep', n:'400 h', d:'30 min per prepared file · ≈ $16K', m:false},
+  {k:'Claim status calls avoided', n:'1,200', d:'clients checked status in the app · ≈ $9K', m:true},
+  {k:'Follow-up on leads not won', n:'−533 h', d:'3,200 leads × 10 min · ≈ −$21K, no lead fee charged', m:false},
+];
+const why = {
+  broker:['Only consented, scored leads, with the file already prepared','Coverage gaps found for you, so advice starts faster','Renewal radar warns you before a client leaves','Clients check claim status themselves, so fewer calls','You keep the client and the advice: CoverPilot never sells insurance'],
+  insurer:['Simple claims fast-tracked, so adjusters focus on complex ones','Fraud flags with reasons, decided by your own investigators','Documents read automatically, so less manual entry','Fewer “where is my claim?” calls','Qualified, consented leads through licensed brokers','Value measured against your own pilot baseline']
+};
+const wtabs = (key, cur) => `<div class="wtabs" role="tablist">${[['work', key==='btab'?'Leads & clients':'Claims'],['value','Value report']].map(([k,l]) => `<button role="tab" data-wt="${key}:${k}" aria-selected="${cur===k}">${l}</button>`).join('')}</div>`;
+const vreport = (title, tiles, fee, value, valLabel, ret, extra, list) => `
+  <div class="card"><div class="row" style="justify-content:space-between"><h4>${title}</h4><span class="mut">Last 12 months · compared with your pilot baseline</span></div>
+    <div class="vgrid">${tiles.map(v => `<div class="vt"><small>${v.k}</small><b>${v.n}</b><small>${v.d}</small><span class="badge ${v.m?'b-ok':'b-warn'}">${v.m?'Measured':'Estimated'}</span></div>`).join('')}</div>
+    <div style="margin-top:14px"><small>${valLabel} vs CoverPilot fees</small>
+      <div class="hbar"><small>Value</small><span style="width:${value/Math.max(value,fee)*100}%"></span><b>$${value}K</b></div>
+      <div class="hbar"><small>Fees</small><span style="width:${fee/Math.max(value,fee)*100}%;background:var(--soft)"></span><b>$${fee}K</b></div>
+      <p style="margin-top:6px"><b>${ret}</b>${extra}</p></div></div>
+  <div class="card tint"><h4>Why use CoverPilot</h4><ul class="why">${list.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  <small>Sample data only. Estimated figures are checked against each partner’s pilot results.</small>`;
+const vals = [
+  {k:'Status calls avoided', n:'4,584', d:'≈ $33K saved', m:true},
+  {k:'Staff hours saved', n:'764 h', d:'≈ $31K saved', m:true},
+  {k:'Fraud paid out avoided', n:'≈ $244K', d:'≈ 1% less paid on claims', m:false},
+  {k:'Customers kept after a claim', n:'61', d:'≈ $92K premium', m:false},
+  {k:'Policies from CoverPilot leads', n:'1,667', d:'≈ $2.5M premium', m:true},
+];
+const leads = [
+  {id:'L1', n:'Jordan L.', i:'JL', c:'#0e7c7b', need:'Auto · renewing in 21 days', s:91, why:'Uploaded current policy; clean 8-year record; ready to switch', gap:'No income replacement on current policy', best:'Insurer A · $148/mo · 92% match'},
+  {id:'L2', n:'Amira K.', i:'AK', c:'#e8553a', need:'Home + auto bundle', s:84, why:'New homeowner; both policies uploaded', gap:'Sewer backup not covered', best:'Insurer C · $211/mo · 89% match'},
+  {id:'L3', n:'Chen W.', i:'CW', c:'#2f6fd6', need:'Tenant insurance', s:67, why:'Moving next month; first policy', gap:'None found yet', best:'Insurer B · $24/mo · 81% match'},
+  {id:'L4', n:'Luca R.', i:'LR', c:'#8a4fd6', need:'Auto · new driver in household', s:58, why:'Asked the assistant about adding a driver', gap:'Liability limit $1M; $2M advised', best:'Insurer A · $172/mo · 86% match'},
+];
+const renewals = [['Priya S.','Auto','12 days','High','Rate up 14% at renewal'],['Marc D.','Home','19 days','Medium','Claim delay last year'],['Elena V.','Auto','27 days','Low','Happy with service']];
+const clientClaims = [['Sam (CP-1042)','Repair approved','Drop-off Monday'],['Noah B. (CP-0988)','Payment sent','Closed'],['Ava T. (CP-1050)','Adjuster assigned','Inspection Thursday']];
+
+/* ---------- screens ---------- */
+const tabbar = cur => `<nav class="tabbar" aria-label="App">${[['home','Home'],['quote','Quote'],['track','Claims'],['ask','Ask']].map(([g,l]) => `<button data-go="${g}"${cur===g?' aria-current="page"':''}>${ic[g]}${l}</button>`).join('')}</nav>`;
+const phone = (id, inner) => `<div class="ph" role="region" aria-label="${screens.find(s=>s.id===id).name} screen"><div class="sb"><span>9:41</span><span>●●● 5G</span></div><div class="scr">${inner}${tabbar(id)}</div></div>`;
+
+const R = {
+  home: () => phone('home', `<div class="row" style="justify-content:space-between"><div><small>Good morning</small><h3>Hi Sam</h3></div>${av('S','#e8553a')}</div>
+    ${hero()}
+    <div class="card"><div class="row" style="justify-content:space-between"><b>Auto policy</b><span class="badge b-warn">Renews in 24 days</span></div><small>2021 Honda Civic · Insurer B · $136/mo</small><button class="pri full" style="margin-top:8px" data-go="offers">Compare offers</button></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><b>Claim CP-1042</b><span class="badge b-ok">Repair approved</span></div><div class="meter"><i style="width:60%"></i></div><small>Step 3 of 5 · next: drop off on Monday</small><button class="full" style="margin-top:8px" data-go="track">Track claim</button></div>
+    <div class="row"><button style="flex:1" data-go="claim">Report a claim</button><button style="flex:1" data-go="ask">Ask a question</button></div>`),
+  quote: () => phone('quote', `<h3>Tell us once</h3>
+    <div class="card tint row">${doc()}<div style="flex:1"><b>Upload current policy</b><br><small>PDF or photo · AI fills the form</small><button class="pri full" style="margin-top:6px" data-act="fill">${st.filled?'Filled from sample ✓':'Use sample policy'}</button></div></div>
+    <label class="f">Postal code<input id="pc" value="${val('pc')}" placeholder="A1A 1A1"></label>
+    <label class="f">Vehicle<input id="veh" value="${val('veh')}" placeholder="Year, make, model"></label>
+    <label class="f">Driving history<input id="hist" value="${val('hist')}" placeholder="Years licensed, claims"></label>
+    <label class="chk card"><input type="checkbox" id="consent" ${st.consent?'checked':''}><span><b>I consent</b> to share this with licensed partners<br><small>You can withdraw consent at any time</small></span></label>
+    <button class="pri full" data-go="offers" ${st.consent?'':'disabled'}>Show offers</button>
+    ${st.consent?'':'<small style="text-align:center">Tick consent to see offers</small>'}`),
+  offers: () => {
+    const cat = cats.find(c => c.k===st.cat);
+    const list = [...(st.cat==='auto' ? offers : offersBy[st.cat])].sort((a,b) => st.sort==='fit' ? b.m-a.m : a.p-b.p);
+    return phone('offers', `<h3>Your offers</h3>
+    <div class="row" role="group" aria-label="Insurance type">${cats.map(c => `<button class="chip" data-cat="${c.k}" aria-pressed="${st.cat===c.k}">${c.l}</button>`).join('')}</div>
+    <small>${cat.sub}</small>
+    <div class="row" role="group" aria-label="Sort offers"><button class="chip" data-sort="fit" aria-pressed="${st.sort==='fit'}">Best coverage fit</button><button class="chip" data-sort="price" aria-pressed="${st.sort==='price'}">Lowest price</button></div>
+    ${list.map((o,i) => `<div class="card"${o.gap?' style="border-color:var(--sun)"':''}><div class="offer">${logo(o.l,o.c)}<div><b>${o.n}</b>${i===0?(st.sort==='fit'?' <span class="badge">Best fit</span>':' <span class="badge b-warn">Cheapest</span>'):''}<div class="meter"><i style="width:${o.m}%"></i></div><small>Coverage match ${o.m}%</small></div><div style="text-align:right"><b style="font-size:20px">$${o.p}</b><br><small>/month</small></div></div><small>${o.cov}</small>${o.gap?`<div><span class="badge b-warn">Gap: ${o.gap}</span></div>`:''}</div>`).join('')}
+    <details class="card tint"><summary><b>Why this order?</b></summary><small>${st.sort==='fit'?'Ranked by how well each offer matches your current coverage, then by price. Insurers cannot pay to rank higher.':'Ranked by monthly price only. Check the gaps before you choose.'}</small></details>
+    <button class="pri full" data-act="broker">Talk to a licensed broker</button>`);
+  },
+  claim: () => phone('claim', `<h3>${st.lang==='fr'?'Que s’est-il passé?':'What happened?'}</h3>
+    ${st.photos ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${dmg(1)}${dmg(2)}</div><span class="badge b-ok">${st.photos} photos · sharp, good angle</span>` : `<div class="card tint" style="text-align:center">${car('#c63b2b',110)}<br><small>Add photos of the damage</small></div>`}
+    <div class="row"><label class="chip" style="display:inline-flex;align-items:center;cursor:pointer;border:1.5px solid var(--line);font-weight:600">Add photos<input id="ph" type="file" accept="image/*" multiple hidden></label><button class="chip" data-act="samplephotos">Use sample photos</button></div>
+    <div class="row" role="group" aria-label="Language"><button class="chip" data-lang="en" aria-pressed="${st.lang==='en'}">English</button><button class="chip" data-lang="fr" aria-pressed="${st.lang==='fr'}">Français</button></div>
+    <div class="row"><button class="chip${st.voice?' pri':''}" data-act="voice" aria-pressed="${st.voice}">${st.voice?(st.lang==='fr'?'Note vocale 0:14 ✓':'Voice note 0:14 ✓'):(st.lang==='fr'?'Enregistrer une note vocale':'Record a voice note')}</button><small>${st.voice?(st.lang==='fr'?'Transcrite':'Transcribed'):(st.lang==='fr'?'ou écrivez ci-dessous':'or type below')}</small></div>
+    <textarea id="desc" rows="2" aria-label="Describe what happened" placeholder="${st.lang==='fr'?'Décrivez ce qui s’est passé':'Describe what happened'}">${esc(st.f.desc ?? (st.voice ? (st.lang==='fr'?'On m’a heurté par l’arrière au feu rouge. Personne n’est blessé.':'Someone backed into me at a red light. Nobody was hurt.') : ''))}</textarea>
+    <div class="card tint"><div class="row" style="justify-content:space-between"><small>AI summary</small><button class="chip" data-act="editsum" style="min-height:34px">${st.editSum?'Done':'Edit'}</button></div>
+    ${st.editSum ? `<textarea id="sum" rows="2" aria-label="Edit AI summary">${esc(sumText())}</textarea>` : esc(sumText())}</div>
+    <button class="pri full" data-act="submit">${st.lang==='fr'?'Soumettre':'Submit claim'}</button>`),
+  track: () => {
+    const steps = [['Received','Dec 2'],['Adjuster assigned','Dec 3'],['Repair approved','Dec 8'],['Repair at shop','Next'],['Payment sent','']];
+    return phone('track', `<h3>Claim CP-1042</h3><small>Rear bumper · 2021 Honda Civic</small>
+    ${st.submitted?'<div class="card" style="background:var(--okc);border-color:transparent"><b>New claim CP-1047 received.</b><br><small>We will update you here.</small></div>':''}
+    <div class="card"><ol class="tl">${steps.map((s,i) => `<li class="${i<3?'done':''}${i===3?' now':''}"><i></i><b>${s[0]}</b>${s[1]?` <small>· ${s[1]}</small>`:''}</li>`).join('')}</ol></div>
+    <div class="card row">${shop()}<div style="flex:1"><b>Next step</b><br><small>Drop off your car at Main St Auto on Monday, 9 am</small></div></div>
+    <button class="full" data-go="dispute">Disagree with a decision?</button>`);
+  },
+  ask: () => {
+    const cur = qa[st.q];
+    return phone('ask', `<h3>Ask your policy</h3>
+    <div class="row">${qa.map((x,i) => `<button class="chip" data-q="${i}" aria-pressed="${st.q===i}">${x.q}</button>`).join('')}</div>
+    <div class="bub me">${cur.q}</div>
+    <div class="bub">${cur.a}<br><span class="badge" style="margin-top:6px">Source: ${cur.src}</span></div>
+    <small style="text-align:center">AI explains. A licensed broker advises.</small>
+    <button class="pri full" data-act="broker">Talk to a person</button>`);
+  },
+  dispute: () => phone('dispute', `<h3>Your options</h3><small>If you disagree with a claim decision</small>
+    <div class="card"><ol class="tl"><li class="now"><i></i><b>Ask for the reason in writing</b><br><small>Your insurer must explain its decision</small></li><li><i></i><b>Insurer complaint office</b><br><small>Ask for a final position letter</small></li><li><i></i><b>Free independent review</b><br><small>GIO for home and auto · OLHI for life and health</small></li></ol></div>
+    ${st.letter ? `<div class="card"><pre class="letter" id="ltr">Dear Claims Team,
+
+I am writing about claim CP-1042. Please send me, in writing, the reasons for your decision and the policy wording it relies on.
+
+Thank you,
+Sam</pre><button class="chip" data-act="copy">Copy letter</button> <small id="cp"></small></div>` : ''}
+    <button class="pri full" data-act="letter">${st.letter?'Letter drafted ✓':'Draft my letter'}</button>`),
+  broker: () => {
+    const L = leads.find(l => l.id===st.lead);
+    const done = Object.keys(st.leadDone).length;
+    return `<div class="win" role="region" aria-label="Broker portal"><div class="wbar"><i></i><i></i><i></i><span class="url" style="margin-left:8px">app.coverpilot.example/broker</span><span style="margin-left:auto" class="row">${av('PR','#0e7c7b').replace('40px;height:40px','28px;height:28px').replace('font-size:15px','font-size:11px')} Priya R., licensed broker</span></div>
+    ${wtabs('btab', st.btab)}
+    <div class="wbody">${st.btab==='value' ? vreport('Value to your brokerage', bvals, 115, 147, 'Net value', '1.3× return on fees', ' ($75K subscription + 800 × $50 lead fees = $115K). These policies also pay renewal commission next year (≈ $122K if 85% renew). Break-even is about 540 policies a year at 20% conversion.', why.broker) : `
+      <div class="kp"><div class="card tint"><b>${leads.length - done}</b><small>new consented leads</small></div><div class="card"><b>18</b><small>renewals in 30 days</small></div><div class="card"><b>3</b><small>clients with open claims</small></div><div class="card"><b>${6 + Object.values(st.leadDone).filter(v=>v==='Policy bound').length}</b><small>policies bound this month</small></div></div>
+      <div class="cols">
+        <div><h4 style="margin-bottom:8px">Leads inbox</h4><div class="list">${leads.map(l => `<button class="item" data-lead="${l.id}" aria-pressed="${st.lead===l.id}">${av(l.i,l.c)}<span><b>${l.n}</b><br><small>${l.need}</small>${st.leadDone[l.id]?`<br><span class="badge b-ok">${st.leadDone[l.id]}</span>`:''}</span><span style="text-align:right"><b style="font-size:20px">${l.s}</b><br><small>score</small></span></button>`).join('')}</div></div>
+        <div class="card"><div class="row">${av(L.i,L.c)}<div><b style="font-size:18px">${L.n}</b><br><small>${L.need}</small></div><span class="badge b-ok" style="margin-left:auto">Consent given</span></div>
+          <p style="margin-top:10px"><small>Why this score</small><br>${L.why}</p>
+          <p style="margin-top:8px"><small>Coverage gap found</small><br><span class="badge ${L.gap.startsWith('None')?'':'b-warn'}">${L.gap}</span></p>
+          <p style="margin-top:8px"><small>Best-fit offer</small><br><b>${L.best}</b></p>
+          <div class="row" style="margin-top:12px"><button class="pri" data-ld="Called">Call client</button><button data-ld="Quote sent">Send quote</button><button data-ld="Policy bound">Mark as bound</button></div>
+          <small style="display:block;margin-top:8px">The broker gives the advice. CoverPilot prepares the file.</small></div>
+      </div>
+      <div class="cols">
+        <div class="card"><h4>Renewal radar</h4><div class="scroll"><table style="min-width:420px"><thead><tr><th>Client</th><th>Policy</th><th>Renews</th><th>Risk of leaving</th></tr></thead><tbody>${renewals.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="badge ${r[3]==='High'?'b-bad':r[3]==='Medium'?'b-warn':'b-ok'}">${r[3]}</span><br><small>${r[4]}</small></td></tr>`).join('')}</tbody></table></div></div>
+        <div class="card"><h4>Client claims, no calls needed</h4><div class="list" style="margin-top:6px">${clientClaims.map(c => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span><b>${c[0]}</b><br><small>${c[2]}</small></span><span class="badge">${c[1]}</span></div>`).join('')}</div></div>
+      </div>
+      <small>Sample data only.</small>`}
+    </div></div>`;
+  },
+  insurer: () => {
+    const rows = claims.filter(c => st.filter==='all' || (st.filter==='fast' ? c.t==='Simple' && c.r==='Low' : c.r!=='Low'));
+    const sel = claims.find(c => c.id===st.sel);
+    const nd = Object.keys(st.dec).length;
+    const tri = [['Simple',41],['Standard',180],['Complex',82],['Flagged',9]], mx = 180;
+    return `<div class="win" role="region" aria-label="Insurer dashboard"><div class="wbar"><i></i><i></i><i></i><span class="url" style="margin-left:8px">app.coverpilot.example/insurer</span></div>
+    ${wtabs('itab', st.itab)}
+    <div class="wbody">${st.itab==='value' ? vreport('Value to your business', vals, 201, 308, 'Cost savings', '1.5× return on savings alone', ', before customers kept (≈ $92K premium) and new policies from leads (≈ $2.5M premium).', why.insurer) : `
+      <div class="kp"><div class="card tint"><b>${312 - nd}</b><small>open claims</small></div><div class="card"><b>41</b><small>fast-track eligible</small></div><div class="card"><b>9</b><small>flagged for review</small></div><div class="card"><b>128</b><small>new consented leads</small></div></div>
+      <div class="cols">
+        <div class="card"><div class="row" style="justify-content:space-between"><h4>Claims queue</h4><div class="row" role="group" aria-label="Filter claims">${[['all','All'],['fast','Fast-track'],['flag','Flagged']].map(([k,l]) => `<button class="chip" data-f="${k}" aria-pressed="${st.filter===k}">${l}</button>`).join('')}</div></div>
+          <div class="scroll"><table><thead><tr><th>Claim</th><th>AI triage</th><th>Fraud risk</th><th>Human decision</th></tr></thead><tbody>${rows.map(c => `<tr data-sel="${c.id}" tabindex="0" class="${st.sel===c.id?'sel':''}"><td><b>${c.id}</b></td><td>${c.t}</td><td><span class="badge ${c.r==='High'?'b-bad':c.r==='Medium'?'b-warn':'b-ok'}">${c.r}</span></td><td>${st.dec[c.id]?'✓ '+st.dec[c.id]:'<small>Waiting</small>'}</td></tr>`).join('')}</tbody></table></div></div>
+        <div class="card"><h4>Open claims by AI triage</h4>${tri.map(([k,v]) => `<div class="hbar"><small>${k}</small><span style="width:${v/mx*100}%;${k==='Flagged'?'background:var(--coral)':''}"></span><b>${v}</b></div>`).join('')}
+          ${sel ? `<div class="card ${sel.r==='High'?'':'tint'}" style="margin-top:12px;${sel.r==='High'?'background:var(--badc);border-color:transparent':''}"><b>${sel.id} · fraud risk ${sel.r}</b><p style="margin-top:4px"><small>Reasons</small><br>${sel.why}</p>
+            <div class="row" style="margin-top:8px">${[...new Set([sel.act,'Approve','Assign adjuster','Send to investigator'])].map(x => `<button class="chip ${x===sel.act?'pri':''}" data-dec="${x}">${x}${x===sel.act?' · suggested':''}</button>`).join('')}</div>
+            <small style="display:block;margin-top:6px">AI suggests. A person decides.</small></div>` : '<small>Tap a claim to see the reasons.</small>'}</div>
+      </div>
+      <small>Sample data only. ${claims.length - nd} of ${claims.length} sample claims still need a decision.</small>`}
+    </div></div>`;
+  }
+};
+
+const order = [...screens.map(s=>s.id), 'broker', 'insurer'];
+function guide(cur) {
+  const w = wide[cur];
+  if (w) {
+    const i = order.indexOf(cur);
+    return `<div class="guide"><div class="cap"><small>${w.name}</small><h2>${w.title}</h2><p>${w.what}</p><div class="solves">${w.solves.map(x=>`<span class="badge">${x}</span>`).join('')}</div></div>
+      <div class="pn"><button data-step="-1">← Back</button>${cur==='broker'?'<button class="pri" data-step="1">Insurer side →</button>':'<button class="pri" data-go="home">Start again</button>'}</div></div>`;
+  }
+  const i = screens.findIndex(s=>s.id===cur), s = screens[i];
+  return `<div class="guide">
+    <div class="cap"><small>Step ${i+1} of ${screens.length} · customer app</small><h2>${s.title}</h2><p>${s.what}</p><div class="solves">${s.solves.map(x=>`<span class="badge">${x}</span>`).join('')}</div></div>
+    <ol class="steps" aria-label="Screens">${screens.map((x,j) => `<li><button data-go="${x.id}"${j===i?' aria-current="step"':''}>${j+1}. ${x.name}</button></li>`).join('')}</ol>
+    <div class="pn"><button data-step="-1" ${i===0?'disabled':''}>← Back</button><button class="pri" data-step="1">${i===screens.length-1?'Broker side →':'Next →'}</button></div>
+    <p class="mut tip">Tip: use the buttons inside the phone, or the arrow keys.</p></div>`;
+}
+
+function draw() {
+  const app = $('app'), cur = st.screen;
+  const v = cur==='broker' ? 'brk' : cur==='insurer' ? 'ins' : 'cust';
+  ['cust','brk','ins','all'].forEach(k => $('v-'+k).setAttribute('aria-pressed', st.view==='all' ? k==='all' : k===v));
+  if (st.view==='all') {
+    app.className = 'all';
+    app.innerHTML = screens.map((s,i) => `<section><h2>${i+1}. ${s.name}</h2>${R[s.id]()}</section>`).join('')
+      + `<section class="span"><h2>8. Broker portal</h2>${R.broker()}</section><section class="span"><h2>9. Insurer dashboard</h2>${R.insurer()}</section>`;
+  } else if (wide[cur]) {
+    app.className = 'stage wideview';
+    app.innerHTML = `<div>${R[cur]()}</div>${guide(cur)}`;
+  } else {
+    app.className = 'stage';
+    app.innerHTML = R[cur]() + guide(cur);
+  }
+  const want = '#' + (st.view==='all' ? 'all' : cur);
+  if (location.hash !== want) history.replaceState(null, '', want);
+}
+
+function go(id) { if (st.view==='all') { st.screen=id; draw(); document.querySelector(`#app section:nth-child(${order.indexOf(id)+1})`)?.scrollIntoView({behavior:'smooth'}); return; } st.screen = id; draw(); }
+function step(d) { const i = order.indexOf(st.screen) + d; if (i>=0 && i<order.length) go(order[i]); }
+function modal(html) { $('modal').innerHTML = html ? `<div class="modal" data-close="1"><div class="card" role="dialog" aria-modal="true">${html}<button class="pri full" style="margin-top:12px" data-close="1" id="mclose">OK</button></div></div>` : ''; $('mclose')?.focus(); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-cat],[data-wt],[data-go],[data-act],[data-sort],[data-lang],[data-q],[data-f],[data-sel],[data-dec],[data-step],[data-lead],[data-ld],[data-close]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.close) { if (e.target===t || t.id==='mclose') modal(''); return; }
+  if (d.go) return go(d.go);
+  if (d.step) return step(+d.step);
+  if (d.sort) st.sort = d.sort;
+  if (d.cat) st.cat = d.cat;
+  if (d.lang) { st.lang = d.lang; delete st.f.sum; }
+  if (d.q) st.q = +d.q;
+  if (d.f) { st.filter = d.f; st.sel = null; }
+  if (d.sel) st.sel = d.sel;
+  if (d.dec && st.sel) st.dec[st.sel] = d.dec;
+  if (d.lead) st.lead = d.lead;
+  if (d.wt) { const [k,v] = d.wt.split(':'); st[k] = v; }
+  if (d.ld) st.leadDone[st.lead] = d.ld;
+  if (d.act==='fill') { st.filled = true; ['pc','veh','hist'].forEach(k => delete st.f[k]); }
+  if (d.act==='voice') st.voice = !st.voice;
+  if (d.act==='editsum') st.editSum = !st.editSum;
+  if (d.act==='samplephotos') st.photos = 2;
+  if (d.act==='letter') st.letter = true;
+  if (d.act==='submit') { st.submitted = true; st.screen = 'track'; }
+  if (d.act==='broker') return modal('<h3 style="font-size:20px">A licensed broker joins</h3><p style="margin-top:6px">In the live product, Sam’s file goes to a licensed broker, who calls or chats. CoverPilot itself does not sell or advise on insurance.</p><button style="margin-top:10px" class="full" data-close="1" data-go="broker" id="tob">See the broker side</button>');
+  if (d.act==='copy') { const txt = $('ltr')?.textContent || ''; navigator.clipboard?.writeText(txt).then(() => { $('cp').textContent = 'Copied'; }, () => { $('cp').textContent = 'Select the text to copy'; }); return; }
+  draw();
+});
+document.addEventListener('click', e => { if (e.target.id==='tob') { modal(''); go('broker'); } });
+document.addEventListener('change', e => {
+  if (e.target.id==='consent') { st.consent = e.target.checked; draw(); $('consent')?.focus(); }
+  if (e.target.id==='ph') { st.photos = e.target.files.length; draw(); }
+});
+document.addEventListener('input', e => { if (['pc','veh','hist','desc','sum'].includes(e.target.id)) st.f[e.target.id] = e.target.value; });
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') modal('');
+  if (e.key==='Enter' && e.target.dataset?.sel) { st.sel = e.target.dataset.sel; draw(); }
+  if (/input|textarea/i.test(e.target.tagName) || st.view==='all') return;
+  if (e.key==='ArrowRight') step(1);
+  if (e.key==='ArrowLeft') step(-1);
+});
+$('v-cust').onclick = () => { st.view='one'; st.screen = wide[st.screen] ? 'home' : st.screen; draw(); };
+$('v-brk').onclick = () => { st.view='one'; st.screen='broker'; draw(); };
+$('v-ins').onclick = () => { st.view='one'; st.screen='insurer'; draw(); };
+$('v-all').onclick = () => { st.view='all'; draw(); };
+
+function fromHash() { const h = location.hash.slice(1); if (h==='all') st.view='all'; else if (order.includes(h)) { st.view='one'; st.screen=h; } }
+addEventListener('hashchange', () => { fromHash(); draw(); });
+const start = d => { if (d && d.view) Object.assign(st, d); else fromHash(); draw(); };
+start();
+}
+</script>
+</body>
+</html>
