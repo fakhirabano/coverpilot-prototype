@@ -33,3 +33,7 @@ Download `index.html` and open it in a browser. There is nothing to install.
 ## Built with
 
 HTML, CSS and JavaScript in one file, with illustrations drawn in SVG.
+
+### Use of AI tools
+
+I used AI tools to help fix queries, resolve errors and work through problems in the pipeline, and to prepare this documentation. I reviewed the results and take responsibility for my contributions.
